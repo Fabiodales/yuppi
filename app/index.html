@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuppi su App Store</title>
+<meta name="description" content="Yuppi libera spazio su iPhone: foto doppie, video pesanti, screenshot inutili.">
+<meta name="robots" content="noindex">
+<script>
+  // Porta subito all'App Store, con il link di campagna Apple (ct = nome della campagna, default meta_reel1)
+  var ct = "meta_reel1";
+  try {
+    var p = new URLSearchParams(location.search).get("ct");
+    if (p && /^[A-Za-z0-9_-]{1,40}$/.test(p)) ct = p;
+  } catch (e) {}
+  var store = "https://apps.apple.com/app/apple-store/id6837763095?pt=129843994&ct=" + ct + "&mt=8";
+  location.replace(store);
+</script>
+<style>
+  :root { --bg:#fbfaff; --fg:#1d1830; --muted:#5d5873; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14111f; --fg:#f2effa; --muted:#a8a2bd; } }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg);
+         font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         display:flex; align-items:center; justify-content:center; text-align:center; }
+  main { width:100%; max-width:420px; padding:40px 20px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  p { color:var(--muted); margin:0 0 24px; }
+  a { display:block; padding:18px; border-radius:16px; text-decoration:none; font-weight:700; font-size:19px;
+      color:#fff; background:linear-gradient(135deg,#7b3fe4,#e0478f); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Yuppi</h1>
+  <p id="t">Ti porto sull'App Store…</p>
+  <a id="go" href="https://apps.apple.com/app/apple-store/id6837763095?pt=129843994&amp;ct=meta_reel1&amp;mt=8">Apri l'App Store</a>
+</main>
+<script>
+  document.getElementById("go").href = store;
+  if (!/^it/i.test(navigator.language || "it")) {
+    document.documentElement.lang = "en";
+    document.getElementById("t").textContent = "Taking you to the App Store…";
+    document.getElementById("go").textContent = "Open the App Store";
+  }
+</script>
+</body>
+</html>
