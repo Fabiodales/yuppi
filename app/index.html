@@ -14,7 +14,9 @@
     if (p && /^[A-Za-z0-9_-]{1,40}$/.test(p)) ct = p;
   } catch (e) {}
   var store = "https://apps.apple.com/app/apple-store/id6837763095?pt=129843994&ct=" + ct + "&mt=8";
-  location.replace(store);
+  // TikTok blocca l'App Store nel suo browser: lì mostra la pagina con le istruzioni
+  if (/BytedanceWebview|musical_ly|TikTok|trill_|ByteLocale/i.test(navigator.userAgent)) location.replace("../scarica/?ct=" + ct);
+  else location.replace(store);
 </script>
 <style>
   :root { --bg:#fbfaff; --fg:#1d1830; --muted:#5d5873; }
